@@ -3,6 +3,13 @@
 All notable changes to `mango-disease-ai` are listed here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- Faster scans on small cloud hosts such as Streamlit Community Cloud: the Streamlit app
+  runs PyTorch with one thread, and the low-memory CLIP vision encoder can run in float32
+  (`MANGO_CLIP_DTYPE=float32`, used by `streamlit_app.py`). Results are unchanged.
+
 ## [0.2.1] - 2026-11-04
 
 Version described in the SoftwareX article.

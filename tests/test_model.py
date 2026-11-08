@@ -44,3 +44,39 @@ def test_gradcam(sample_image):
 
     out = generate_gradcam(sample_image)
     assert out  # heatmap images are produced
+
+
+@pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+def test_light_clip_dtype(monkeypatch, sample_image, dtype):
+    """Low-memory CLIP runs its vision encoder in the chosen precision (MANGO_CLIP_DTYPE)."""
+    import transformers
+
+    import mango_disease_ai.model as M
+
+    def fake_text(_id, torch_dtype):
+        cfg = transformers.CLIPTextConfig(projection_dim=512, num_hidden_layers=1)
+        return transformers.CLIPTextModelWithProjection(cfg).to(torch_dtype)
+
+    def fake_vision(_id, torch_dtype):
+        cfg = transformers.CLIPVisionConfig(projection_dim=512, num_hidden_layers=1)
+        return transformers.CLIPVisionModelWithProjection(cfg).to(torch_dtype)
+
+    class FakeProcessor:
+        def tokenizer(self, labels, **_):
+            n = len(labels)
+            return {"input_ids": torch.randint(0, 49408, (n, 8)), "attention_mask": torch.ones(n, 8, dtype=torch.long)}
+
+        def __call__(self, images, return_tensors):
+            return {"pixel_values": torch.rand(1, 3, 224, 224)}
+
+    monkeypatch.setattr(transformers.CLIPTextModelWithProjection, "from_pretrained", staticmethod(fake_text))
+    monkeypatch.setattr(transformers.CLIPVisionModelWithProjection, "from_pretrained", staticmethod(fake_vision))
+    monkeypatch.setattr(M, "CLIP_VISION_DTYPE", dtype)
+
+    from mango_disease_ai.inference import MANGO_LABELS
+
+    clip = M.LightClip(FakeProcessor(), MANGO_LABELS)
+    assert next(clip.vision.parameters()).dtype == dtype
+    probs = clip.probs(sample_image)
+    assert probs.shape == (len(MANGO_LABELS),)
+    assert float(probs.sum()) == pytest.approx(1.0, abs=1e-3)
