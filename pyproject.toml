@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mango-disease-ai"
-version = "0.2.0"
+version = "0.2.1"
 description = "AI-powered Amrapali mango disease detection: reject non-mango photos, classify 7 diseases, mark the affected area with Grad-CAM and produce PDF reports in English or Bangla."
 readme = "README_PACKAGE.md"
 license = "MIT"
@@ -78,7 +78,11 @@ mango-api = "mango_disease_ai.server:main"
 
 [project.urls]
 "Homepage" = "https://github.com/Arpon-30/UI-Changes-Mango"
+"Source" = "https://github.com/Arpon-30/UI-Changes-Mango"
+"Documentation" = "https://github.com/Arpon-30/UI-Changes-Mango#readme"
+"Changelog" = "https://github.com/Arpon-30/UI-Changes-Mango/blob/main/CHANGELOG.md"
 "Bug Tracker" = "https://github.com/Arpon-30/UI-Changes-Mango/issues"
+"Web App" = "https://amropalinet.streamlit.app/"
 "Author" = "https://github.com/Arpon-30"
 
 [tool.setuptools.packages.find]

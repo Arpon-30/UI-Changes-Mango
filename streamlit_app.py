@@ -15,6 +15,14 @@ import os
 os.environ.setdefault("MANGO_LOW_MEMORY", "1")
 os.environ.setdefault("USE_TF", "0")
 os.environ.setdefault("TRANSFORMERS_NO_TF", "1")
+# Speed on the free tier, which gives the app only a small share of a shared CPU:
+# - one PyTorch thread: PyTorch otherwise starts a thread per core of the (large) host
+#   machine, and those threads fight over the small CPU share - about 2x slower;
+# - CLIP vision encoder in float32: bfloat16 is emulated on CPUs without bfloat16
+#   hardware and runs about 4x slower (float32 costs about 175 MB more memory).
+for _var in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+    os.environ.setdefault(_var, "1")
+os.environ.setdefault("MANGO_CLIP_DTYPE", "float32")
 
 import base64
 import ctypes
@@ -98,9 +106,12 @@ def build_site() -> str:
 @st.cache_resource(show_spinner=False)
 def api():
     """The library's REST API in memory. Entering the client starts the model warm-up."""
+    import torch
     from fastapi.testclient import TestClient
 
     from mango_disease_ai.server import create_app
+
+    torch.set_num_threads(int(os.environ["OMP_NUM_THREADS"]))
 
     client = TestClient(create_app(), raise_server_exceptions=False)
     client.__enter__()  # runs the lifespan: loads AA-ENet + the mango checker in the background

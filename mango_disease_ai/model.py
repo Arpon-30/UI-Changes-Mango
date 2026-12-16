@@ -326,12 +326,15 @@ def load_model(device="cpu"):
 # Low-memory mode (e.g. Streamlit Community Cloud, ~1 GB RAM): set MANGO_LOW_MEMORY=1.
 # The CLIP text encoder runs once for the fixed labels and is then freed, and the
 # vision encoder is kept in bfloat16 - about 175 MB instead of about 600 MB.
+# MANGO_CLIP_DTYPE=float32 keeps the vision encoder in float32 instead (about 350 MB):
+# about 4x faster on CPUs without bfloat16 hardware, which most cloud CPUs are.
 LOW_MEMORY = os.environ.get("MANGO_LOW_MEMORY", "0") == "1"
+CLIP_VISION_DTYPE = torch.float32 if os.environ.get("MANGO_CLIP_DTYPE", "bfloat16") == "float32" else torch.bfloat16
 CLIP_LOGIT_SCALE = 100.0  # exp(logit_scale) of the trained openai/clip-vit-base-patch32
 
 
 class LightClip:
-    """Zero-shot CLIP with precomputed label embeddings and a bfloat16 vision encoder."""
+    """Zero-shot CLIP with precomputed label embeddings and a small vision encoder."""
 
     def __init__(self, processor, labels, model_id=None, device="cpu"):
         import gc
@@ -351,12 +354,13 @@ class LightClip:
         del text_model
         gc.collect()
 
-        # 2) Vision side stays loaded, in bfloat16.
-        self.vision = CLIPVisionModelWithProjection.from_pretrained(model_id, torch_dtype=torch.bfloat16)
+        # 2) Vision side stays loaded, in bfloat16 (or float32, see MANGO_CLIP_DTYPE).
+        self.dtype = CLIP_VISION_DTYPE
+        self.vision = CLIPVisionModelWithProjection.from_pretrained(model_id, torch_dtype=self.dtype)
         self.vision.to(device).eval()
 
     def probs(self, pil_img):
-        pixels = self.processor(images=pil_img, return_tensors="pt")["pixel_values"].to(torch.bfloat16)
+        pixels = self.processor(images=pil_img, return_tensors="pt")["pixel_values"].to(self.dtype)
         with torch.no_grad():
             image = self.vision(pixel_values=pixels.to(self.device)).image_embeds.float()
         image = image / image.norm(dim=-1, keepdim=True)
