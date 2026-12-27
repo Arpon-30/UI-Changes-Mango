@@ -25,3 +25,6 @@ On Kaggle the notebook finds this folder automatically; elsewhere set `DATA_DIR`
 
 ## Split
 Files are listed per class in sorted order, shuffled with seed 42 and split with a stratified 70/15/15 train/validation/test split (2,450 / 525 / 525 images). `scripts/check_duplicates.py DATA_DIR` rebuilds this split and counts test images that have a near-duplicate in the training or validation sets.
+
+## Near-duplicates
+The dataset includes mirrored and rotated versions of some photographs; 357 of the 525 test images have no near-duplicate in the training or validation data. The accuracy of the released model on these 357 images (95.80 %) is within the confidence interval of the full test set (96.19 %, both measured with the package on CPU). Details: `docs/results/near_duplicate_check.md`.
