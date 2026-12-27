@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Arpon Paul Amit, Saiful Islam Oni, Md Ibtihazzaman, SM Fahim Shahriar, Md. Saef Ullah Miah
 """Build the problem statement + solution PDFs (environment and SDG focus), English and Bangla.
 
 Run:  python docs/build_problem_solution.py

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Arpon Paul Amit, Saiful Islam Oni, Md Ibtihazzaman, SM Fahim Shahriar, Md. Saef Ullah Miah
 """Package metadata, public API and disease information."""
 import mango_disease_ai
 from mango_disease_ai.model import CLASSES, DISEASE_INFO, NUM_CLASSES

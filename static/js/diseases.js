@@ -46,14 +46,14 @@ window.MANGO_DISEASES = [
                 "Apply copper-based fungicides (Bordeaux mixture)",
                 "Use systemic fungicides like Carbendazim or Mancozeb",
                 "Prune and destroy infected branches and leaves to improve ventilation",
-                "Post-harvest: hot water treatment (50-55°C for 5-10 minutes) to reduce decay",
+                "Post-harvest: dip fruit in Carbendazim 0.1% in hot water at 52°C for 15 minutes",
                 "Maintain good orchard hygiene and spacing"
             ],
             bn: [
                 "কপারভিত্তিক ছত্রাকনাশক (বোর্দো মিশ্রণ) প্রয়োগ করুন",
                 "কার্বেন্ডাজিম বা ম্যানকোজেবের মতো অন্তর্বাহী ছত্রাকনাশক ব্যবহার করুন",
                 "আক্রান্ত ডাল ও পাতা ছেঁটে নষ্ট করুন, বাতাস চলাচল বাড়ান",
-                "ফল তোলার পর গরম পানিতে শোধন (৫০-৫৫°C, ৫-১০ মিনিট)",
+                "ফল তোলার পর ৫২°C গরম পানিতে কার্বেন্ডাজিম ০.১% মিশিয়ে ১৫ মিনিট ডুবিয়ে রাখুন",
                 "বাগান পরিষ্কার রাখুন ও গাছের মাঝে দূরত্ব বজায় রাখুন"
             ]
         },
@@ -105,14 +105,14 @@ window.MANGO_DISEASES = [
         remedies: {
             en: [
                 "Spray copper oxychloride (0.3%) at 15-day intervals",
-                "Apply Streptomycin sulfate (500 ppm) sprays",
+                "Where antibiotic use on crops is permitted: Streptocycline 0.01% (100 ppm), three sprays at 10-day intervals from first symptoms",
                 "Prune and burn infected plant materials",
                 "Avoid overhead irrigation to reduce humidity",
                 "Apply copper-based bactericides during the rainy season"
             ],
             bn: [
                 "১৫ দিন পরপর কপার অক্সিক্লোরাইড (০.৩%) স্প্রে করুন",
-                "স্ট্রেপটোমাইসিন সালফেট (৫০০ ppm) স্প্রে করুন",
+                "যেখানে ফসলে অ্যান্টিবায়োটিক ব্যবহারের অনুমতি আছে: স্ট্রেপটোসাইক্লিন ০.০১% (১০০ ppm), প্রথম লক্ষণ থেকে ১০ দিন পরপর তিনবার স্প্রে করুন",
                 "আক্রান্ত অংশ ছেঁটে পুড়িয়ে ফেলুন",
                 "আর্দ্রতা কমাতে গাছের ওপর দিয়ে সেচ দেবেন না",
                 "বর্ষায় কপারভিত্তিক ব্যাকটেরিয়ানাশক দিন"
@@ -409,14 +409,14 @@ window.MANGO_DISEASES = [
         },
         remedies: {
             en: [
-                "Hot water treatment (52°C for 5 min) post-harvest",
+                "Post-harvest dip in Carbendazim 0.1% in hot water at 52 ± 1°C for 15 minutes",
                 "Apply Prochloraz (0.05%) fungicide dip",
                 "Avoid harvesting immature fruit and prevent mechanical injury",
                 "Pre-harvest sprays of carbendazim to reduce incidence",
                 "Post-harvest hot water dips with or without fungicides"
             ],
             bn: [
-                "ফল তোলার পর গরম পানিতে শোধন (৫২°C, ৫ মিনিট)",
+                "ফল তোলার পর ৫২ ± ১°C গরম পানিতে কার্বেন্ডাজিম ০.১% মিশিয়ে ১৫ মিনিট ডুবিয়ে রাখুন",
                 "প্রোক্লোরাজ (০.০৫%) ছত্রাকনাশকে ডুবিয়ে নিন",
                 "অপরিপক্ব ফল তুলবেন না, ফলে আঘাত লাগতে দেবেন না",
                 "তোলার আগে কার্বেন্ডাজিম স্প্রে করুন",

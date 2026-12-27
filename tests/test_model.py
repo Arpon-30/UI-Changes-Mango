@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Arpon Paul Amit, Saiful Islam Oni, Md Ibtihazzaman, SM Fahim Shahriar, Md. Saef Ullah Miah
 """The bundled AA-ENet weights load and the model produces valid class probabilities."""
 import os
 
@@ -25,8 +27,8 @@ def test_forward_pass():
 def test_parameter_count():
     model = load_model()
     n_params = sum(p.numel() for p in model.parameters())
-    # Lightweight model for CPU deployment
-    assert 3e6 < n_params < 8e6
+    # Exact count of the released AA-ENet weights (catches architecture drift)
+    assert n_params == 4_572_733
 
 
 def test_classify_image(sample_image):
@@ -53,11 +55,11 @@ def test_light_clip_dtype(monkeypatch, sample_image, dtype):
 
     import mango_disease_ai.model as M
 
-    def fake_text(_id, torch_dtype):
+    def fake_text(_id, torch_dtype, **_kw):
         cfg = transformers.CLIPTextConfig(projection_dim=512, num_hidden_layers=1)
         return transformers.CLIPTextModelWithProjection(cfg).to(torch_dtype)
 
-    def fake_vision(_id, torch_dtype):
+    def fake_vision(_id, torch_dtype, **_kw):
         cfg = transformers.CLIPVisionConfig(projection_dim=512, num_hidden_layers=1)
         return transformers.CLIPVisionModelWithProjection(cfg).to(torch_dtype)
 
@@ -80,3 +82,17 @@ def test_light_clip_dtype(monkeypatch, sample_image, dtype):
     probs = clip.probs(sample_image)
     assert probs.shape == (len(MANGO_LABELS),)
     assert float(probs.sum()) == pytest.approx(1.0, abs=1e-3)
+
+
+def test_reference_prediction_regression():
+    """Regression guard: the bundled example photo keeps its released prediction."""
+    from pathlib import Path
+
+    from PIL import Image
+
+    from mango_disease_ai.inference import classify_image
+
+    img = Image.open(Path(__file__).resolve().parents[1] / "examples" / "sample_mango.jpg")
+    out = classify_image(img)
+    assert out["predicted_class"] == "Bacterial Canker"
+    assert out["confidence"] == pytest.approx(0.954, abs=0.01)

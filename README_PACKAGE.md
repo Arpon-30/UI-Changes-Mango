@@ -1,6 +1,6 @@
 # mango-disease-ai 🥭
 
-> AI-powered Amrapali mango disease detection - reject non-mango photos, classify 7 diseases, mark the affected area with Grad-CAM, and create PDF reports in English or Bangla.
+> Amrapali mango **fruit** disease screening - reject non-mango photos, classify 7 classes (6 diseases + healthy), show where the model looked with Grad-CAM++, and create PDF reports in English or Bangla.
 
 [![PyPI version](https://img.shields.io/pypi/v/mango-disease-ai.svg)](https://pypi.org/project/mango-disease-ai/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
@@ -12,7 +12,7 @@
 |---|---|
 | 🥭 Mango check | Rejects photos that are not a mango (CLIP zero-shot + a second model check) |
 | 🔍 7 classes | Anthracnose, Bacterial Canker, Healthy, Powdery Mildew, Scab, Sooty Mould, Stem End Rot |
-| 🔥 Grad-CAM | Heatmap of where the model looked |
+| 🔥 Grad-CAM++ | Heatmap of where the model looked |
 | 🎯 Affected area | Likely affected area outlined on the photo, with its share of the image |
 | 📄 PDF report | One page, **English or Bangla** |
 | 🌐 REST API | `mango-api` starts a ready-made server with Swagger docs |
@@ -24,7 +24,7 @@ pip install mango-disease-ai            # Python library
 pip install "mango-disease-ai[api]"     # + REST API server (FastAPI)
 ```
 
-The first analysis downloads the CLIP mango checker (~600 MB) from Hugging Face once; later runs use the cache.
+The first analysis downloads the CLIP mango checker (`openai/clip-vit-base-patch32`, safetensors only, about 600 MB) from Hugging Face once; later runs use the cache and work offline. To prepare an offline machine, run one analysis while online (or copy the Hugging Face cache folder).
 
 ## Python quick start
 
@@ -54,12 +54,13 @@ Fast mode (no heatmap): `analyze("mango.jpg", include_gradcam=False)`.
 |---|---|
 | `is_mango`, `mango_confidence` | Mango check result |
 | `predicted_class`, `confidence` | Top class and its probability |
+| `low_confidence` | `True` when `confidence` < 0.70: uncertain, retake the photo or ask an expert |
 | `all_scores` | All 7 classes, highest first: `[{"class": ..., "score": ...}]` |
-| `disease_info` | `scientific_name`, `description`, `symptoms`, `remedies` |
+| `disease_info` | `scientific_name`, `description`, `symptoms`, `remedies`, `sources` |
 | `original_base64` | Photo (JPEG, base64, 448x448) |
-| `gradcam_base64` | Grad-CAM heatmap overlay (JPEG, base64) |
-| `marked_base64` | Photo with the likely affected area outlined (JPEG, base64; `None` for Healthy) |
-| `affected_percent` | Share of the photo inside the outline, % (AI estimate) |
+| `gradcam_base64` | Grad-CAM++ heatmap overlay (JPEG, base64) |
+| `marked_base64` | Photo with the high-attention region (Grad-CAM++ >= 0.55) outlined (JPEG, base64; `None` for Healthy). An attention heuristic, not a lesion segmentation |
+| `affected_percent` | Share of the photo inside that outline, %; not a severity measure |
 
 ## REST API
 
@@ -112,3 +113,10 @@ Contact: arponamit.55@gmail.com · https://github.com/Arpon-30
 For guidance only. Always consult a qualified agronomist for crop management decisions.
 
 License: MIT. The bundled Hind Siliguri font is under the SIL Open Font License (`mango_disease_ai/fonts/OFL.txt`).
+
+## Scope and limitations
+
+- Trained and evaluated on **fruit** photos of one cultivar (Amrapali) from one public dataset; leaf photos are rejected by the mango check and are not supported.
+- Accuracy on independent field photos, other cultivars and other devices has not been measured yet.
+- Disease guidance is compiled from public extension sources (listed in `disease_info["sources"]`), has not been reviewed by a plant pathologist, and must be checked against locally registered products and local extension advice.
+- See `MODEL_CARD.md` for the training data, intended use and known failure modes.

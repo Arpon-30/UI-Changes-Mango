@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Arpon Paul Amit, Saiful Islam Oni, Md Ibtihazzaman, SM Fahim Shahriar, Md. Saef Ullah Miah
 """
 mango_disease_ai.report
 -----------------------
@@ -37,7 +39,7 @@ def generate_pdf(result: dict, user_name: str = "User", lang: str = "en") -> byt
     Examples
     --------
     >>> from mango_disease_ai import analyze, generate_pdf
-    >>> result = analyze("mango_leaf.jpg")
+    >>> result = analyze("mango.jpg")
     >>> pdf_bytes = generate_pdf(result, user_name="Dr. Arpon")
     >>> open("report.pdf", "wb").write(pdf_bytes)
     """

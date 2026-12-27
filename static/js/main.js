@@ -411,7 +411,7 @@
         $("#verdict-meta").innerHTML =
             `<span class="pill pill--${d.risk}">${esc(t("res.risk"))}: ${esc(t("risk." + d.risk))}</span>` +
             d.parts.map((p) => `<span class="pill">${esc(t("part." + p))}</span>`).join("");
-        $("#verdict-warn").classList.toggle("hidden", conf >= 0.7);
+        $("#verdict-warn").classList.toggle("hidden", data.low_confidence != null ? !data.low_confidence : conf >= 0.7);
         $("#ring-pct").textContent = pct(conf, 0);
 
         const ring = $("#ring-fill");

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Arpon Paul Amit, Saiful Islam Oni, Md Ibtihazzaman, SM Fahim Shahriar, Md. Saef Ullah Miah
 """
 Inference utilities: mango validation, classification, and Grad-CAM.
 """
@@ -46,10 +48,10 @@ MANGO_CONFIDENCE_THRESHOLD = 0.50  # reject when combined mango score < 50%
 MANGO_LABELS = [
     # mango (positive)
     "a photo of a mango fruit",
-    "a photo of a mango leaf",
-    "a close-up photo of a diseased mango with spots",
+    "a close-up photo of a diseased mango fruit with spots",
     "a photo of mangoes hanging on a mango tree",
     # not mango (negative)
+    "a photo of a mango leaf",          # the classifier is trained on fruit only
     "a photo of an apple",
     "a photo of an orange, lemon or other citrus fruit",
     "a photo of a banana, papaya or other tropical fruit",
@@ -66,13 +68,17 @@ MANGO_LABELS = [
     "a screenshot, drawing, document or text",
 ]
 
-# Indices in MANGO_LABELS that count as "mango" (fruit, leaf, diseased close-up, tree)
-MANGO_POSITIVE_INDICES = {0, 1, 2, 3}
+# Indices in MANGO_LABELS that count as "mango fruit" (fruit, diseased close-up, fruit on tree)
+MANGO_POSITIVE_INDICES = {0, 1, 2}
 
 # Second safety check used in core.analyze(): when CLIP is only moderately sure it
 # is a mango AND the disease model is also unsure, treat the photo as "not a mango".
 UNSURE_MODEL_CONFIDENCE = 0.60
 UNSURE_MANGO_CONFIDENCE = 0.80
+
+# Abstention: below this AA-ENet confidence the result is flagged as uncertain and the
+# user is advised to retake the photo or consult an expert (the top class is still given).
+LOW_CONFIDENCE_THRESHOLD = 0.70  # same value the web app already used for its warning
 
 
 def is_mango(pil_img: Image.Image) -> tuple[bool, float]:
@@ -110,7 +116,7 @@ CONFIDENCE_THRESHOLD = 0.90  # reject if top prediction < 90 %
 
 def validate_image(pil_img: Image.Image) -> tuple[bool, float]:
     """
-    Check whether the image is a valid mango leaf/fruit by running the model
+    Check whether the image is a valid mango fruit by running the model
     and inspecting the top prediction confidence.
 
     Returns (is_valid, top_confidence).

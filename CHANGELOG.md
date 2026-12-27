@@ -3,12 +3,34 @@
 All notable changes to `mango-disease-ai` are listed here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.2] - 2026-12-XX
+
+Version described in the revised SoftwareX article.
 
 ### Changed
+- Scope aligned with the article and the training data (mango **fruit**): "a photo of a mango
+  leaf" is now a negative CLIP prompt, and the upload prompts of the API and web app ask for a
+  fruit photo. Healthy-class text describes fruit.
+- Disease guidance now lists its public sources (`disease_info["sources"]`); the bacterial canker
+  antibiotic and the post-harvest hot-water recommendations follow the cited guidance.
+- The Grad-CAM++ outline and `affected_percent` are described as an attention region, not a
+  lesion measurement, in the API schema, web app and PDF report.
+- CLIP is downloaded in safetensors format only (about 600 MB instead of about 1.1 GB).
 - Faster scans on small cloud hosts such as Streamlit Community Cloud: the Streamlit app
   runs PyTorch with one thread, and the low-memory CLIP vision encoder can run in float32
   (`MANGO_CLIP_DTYPE=float32`, used by `streamlit_app.py`). Results are unchanged.
+
+### Added
+- `low_confidence` field in `analyze()` and `POST /api/analyze` (confidence < 0.70).
+- SPDX MIT licence header in every source file.
+- Tests for both mango-gate rejection paths and the low-confidence flag (stub CLIP, offline),
+  and an exact parameter-count test (4,572,733).
+- `scripts/benchmark_cpu.py`, `scripts/evaluate_gate.py`, `scripts/check_duplicates.py`,
+  `scripts/finetune.py`; `MODEL_CARD.md`; `docs/DATA.md`.
+
+### Fixed
+- Training notebook: title and augmentation notes say fruit; hyper-parameters described as
+  manually fixed; failed SHAP cell and the LIME/SHAP claim removed; data source documented.
 
 ## [0.2.1] - 2026-11-04
 

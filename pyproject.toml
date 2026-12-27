@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mango-disease-ai"
-version = "0.2.1"
-description = "AI-powered Amrapali mango disease detection: reject non-mango photos, classify 7 diseases, mark the affected area with Grad-CAM and produce PDF reports in English or Bangla."
+version = "0.2.2"
+description = "Amrapali mango fruit disease screening: reject non-mango photos, classify 7 classes (6 diseases + healthy), show Grad-CAM++ attention maps and produce PDF reports in English or Bangla."
 readme = "README_PACKAGE.md"
 license = "MIT"
 requires-python = ">=3.10"

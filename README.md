@@ -157,8 +157,8 @@ pip install -e ".[api,dev]"
 ```
 
 The trained AA-ENet weights (`mango_disease_ai/AA-ENet_proposed.pt`, 18 MB) are included
-in the package and in this repository. The CLIP mango checker (about 600 MB) is
-downloaded from Hugging Face on the first analysis and cached afterwards.
+in the package and in this repository. The CLIP mango checker (`openai/clip-vit-base-patch32`, safetensors only, about 600 MB) is
+downloaded from Hugging Face on the first analysis and cached afterwards; later runs work offline.
 
 ## 5. Usage
 
@@ -322,11 +322,21 @@ download the CLIP model, so they run quickly.
 
 ## 10. Limitations
 
-- Trained and evaluated on one cultivar (Amropali) and on curated images; accuracy on
-  field photos and other cultivars has not yet been measured.
+- Trained and evaluated on fruit images of one cultivar (Amrapali) from one public dataset
+  (3,500 images, seven balanced classes); accuracy on independent field photos, other
+  cultivars, other devices and imbalanced real-world class frequencies has not yet been measured.
+- The dataset documentation states that some classes were balanced with augmented copies;
+  a random image-level split may therefore place near-duplicates in both training and test
+  sets (`scripts/check_duplicates.py` counts them), so absolute accuracy may be optimistic.
+- AA-ENet performs on par with a plain EfficientNet-B0 on this dataset (5-fold CV
+  0.9663 +/- 0.0061 vs 0.9660 +/- 0.0066, paired t-test p = 0.90).
+- Most remaining errors are confusions between Scab and Sooty Mould.
+- Leaf photos are rejected by the mango check; the classifier was trained on fruit only.
 - The CLIP mango check can wrongly accept or reject unusual photos.
-- Grad-CAM++ heatmaps indicate where the model looked; they are not a measure of disease
-  severity.
+- Grad-CAM++ heatmaps and the outlined area indicate where the model looked; they are not a
+  lesion segmentation or a measure of disease severity.
+- Disease guidance is compiled from public extension sources and has not been reviewed by a
+  plant pathologist; follow locally registered products and local extension advice.
 - Results are a preliminary screening aid, not a replacement for expert or laboratory
   diagnosis.
 

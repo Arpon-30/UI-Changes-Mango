@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Arpon Paul Amit, Saiful Islam Oni, Md Ibtihazzaman, SM Fahim Shahriar, Md. Saef Ullah Miah
 """
 mango-disease-ai
 ================
@@ -21,6 +23,6 @@ Quick start
 from mango_disease_ai.core import analyze
 from mango_disease_ai.report import generate_pdf
 
-__version__ = "0.2.1"
+__version__ = "0.2.2"
 __author__ = "AIUB Student Group (Arpon, Oni, Md. Ibtihazzaman)"
 __all__ = ["analyze", "generate_pdf", "server"]
