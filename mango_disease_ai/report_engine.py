@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Arpon Paul Amit, Saiful Islam Oni, Md Ibtihazzaman, SM Fahim Shahriar, Md. Saef Ullah Miah
 """
 PDF diagnosis report for AmropaliNet (one A4 page), in English or Bangla.
 
@@ -57,11 +59,11 @@ TEXT = {
         "unsure": "The AI is not fully sure. Take another photo in daylight, closer to the spot, "
                   "and compare with the signs below.",
         "img.photo": "Your photo",
-        "img.heat": "Where the AI looked (Grad-CAM)",
-        "img.marked": "Likely affected area",
+        "img.heat": "Where the AI looked (Grad-CAM++)",
+        "img.marked": "Area the AI focused on",
         "img.none": "No affected area",
         "heat_note": "Heatmap: red and yellow areas mattered most for the answer.",
-        "affected_note": " The red outline covers about {pct}% of the photo (AI estimate, not a measurement).",
+        "affected_note": " The red outline covers about {pct}% of the photo (where the AI looked; not a measure of severity).",
         "about": "About {name}",
         "about_healthy": "About this result",
         "signs": "Signs to check",
@@ -86,11 +88,11 @@ TEXT = {
         "risk.high": "বেশি", "risk.medium": "মাঝারি", "risk.none": "নেই",
         "unsure": "এআই পুরোপুরি নিশ্চিত নয়। দিনের আলোয়, দাগের কাছ থেকে আরেকটি ছবি তুলুন এবং নিচের লক্ষণগুলোর সাথে মিলিয়ে দেখুন।",
         "img.photo": "আপনার ছবি",
-        "img.heat": "এআই কোথায় দেখেছে (Grad-CAM)",
-        "img.marked": "সম্ভাব্য আক্রান্ত অংশ",
+        "img.heat": "এআই কোথায় দেখেছে (Grad-CAM++)",
+        "img.marked": "এআই যে অংশে বেশি মনোযোগ দিয়েছে",
         "img.none": "কোনো আক্রান্ত অংশ নেই",
         "heat_note": "হিটম্যাপ: লাল ও হলুদ অংশ উত্তরের জন্য সবচেয়ে গুরুত্বপূর্ণ ছিল।",
-        "affected_note": " লাল দাগের ভেতরের অংশ ছবির প্রায় {pct}% (এআই অনুমান, মাপা নয়)।",
+        "affected_note": " লাল দাগের ভেতরের অংশ ছবির প্রায় {pct}% (এআই কোথায় দেখেছে; রোগের তীব্রতার মাপ নয়)।",
         "about": "{name} সম্পর্কে",
         "about_healthy": "এই ফলাফল সম্পর্কে",
         "signs": "যে লক্ষণগুলো দেখবেন",

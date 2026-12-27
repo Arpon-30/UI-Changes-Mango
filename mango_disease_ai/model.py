@@ -1,8 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Arpon Paul Amit, Saiful Islam Oni, Md Ibtihazzaman, SM Fahim Shahriar, Md. Saef Ullah Miah
 """
-AA-ENet: Lightweight CNN–Transformer hybrid for Amropali Mango Leaf Disease Classification.
+AA-ENet: Lightweight CNN–Transformer hybrid for Amrapali mango fruit disease classification.
 
 Architecture: EfficientNet-B0 backbone + CBAM attention + 1-layer Transformer encoder.
-Trained on 7 classes (500 images each): Anthracnose, Bacterial Canker, Healthy,
+Trained on fruit images of 7 classes (500 images each) from the
+Amrapali Mango Fruit Diseases dataset (Alam et al., Mendeley Data, doi:10.17632/ypttkp5fb5.1): Anthracnose, Bacterial Canker, Healthy,
 Powdery Mildew, Scab, Sooty Mould, Stem End Rot.
 """
 
@@ -82,14 +85,19 @@ def resolve_model_path() -> str:
 MANGO_DETECTOR_MODEL_ID = "openai/clip-vit-base-patch32"
 
 # ── Disease information database ─────────────────────────────────────────────
+# Disease guidance is compiled from public extension sources listed under "sources".
+# It has not been reviewed by a plant pathologist; it is shown for orientation only and
+# the user must follow locally registered products and local extension advice.
+# Symptoms describe the whole plant for context; the classifier itself sees fruit only.
 DISEASE_INFO = {
     "Anthracnose": {
+        "sources": ['National Horticulture Board (India), Mango: Diseases, https://www.nhb.gov.in/pdf/fruits/mango/man002.pdf', 'TNAU Agritech Portal, Mango crop protection, https://agritech.tnau.ac.in/crop_protection/crop_prot_crop%20diseases_fruits_mango.html'],
         "scientific_name": "Colletotrichum gloeosporioides",
         "description": "A major fungal disease affecting mango leaves, flowers, and fruits. It causes significant post-harvest losses and can devastate entire crops if not managed promptly.",
         "symptoms": [
+            "On fruit: black spots on young fruit; dark, sunken lesions that spread as the fruit ripens",
             "Dark brown to black irregular spots on leaves",
             "Water-soaked lesions that enlarge rapidly",
-            "Premature leaf drop and defoliation",
             "Blossom blight and twig dieback",
             "Fruit rot that remains latent until ripening",
         ],
@@ -97,37 +105,39 @@ DISEASE_INFO = {
             "Apply copper-based fungicides (Bordeaux mixture)",
             "Use systemic fungicides like Carbendazim or Mancozeb",
             "Prune and destroy infected branches and leaves to improve ventilation",
-            "Post-harvest: Hot water treatment (50-55°C for 5-10 minutes) to reduce decay",
+            "Post-harvest: dip fruit in Carbendazim 0.1% in hot water at 52°C for 15 minutes",
             "Maintain good orchard hygiene and spacing",
         ],
     },
     "Bacterial Canker": {
+        "sources": ['National Horticulture Board (India), Mango: Diseases, https://www.nhb.gov.in/pdf/fruits/mango/man002.pdf'],
         "scientific_name": "Xanthomonas campestris pv. mangiferaeindicae",
         "description": "A serious bacterial infection that affects all above-ground parts of the mango tree. It causes severe economic losses especially in commercial orchards during wet seasons.",
         "symptoms": [
+            "On fruit: water-soaked spots that turn dark brown to black, crack open and ooze gum",
             "Water-soaked angular lesions on leaves",
             "Yellow halo surrounding dark lesions",
             "Cracking and gummosis on twigs and branches",
             "Lesions may ooze a yellow bacterial exudate",
-            "Severe cases lead to defoliation and fruit drop",
         ],
         "remedies": [
             "Spray copper oxychloride (0.3%) at 15-day intervals",
-            "Apply Streptomycin sulfate (500 ppm) sprays",
+            "Where antibiotic use on crops is permitted: Streptocycline 0.01% (100 ppm), three sprays at 10-day intervals from first symptoms",
             "Prune and burn infected plant materials",
             "Avoid overhead irrigation to reduce humidity",
             "Apply copper-based bactericides during the rainy season",
         ],
     },
     "Healthy": {
+        "sources": [],
         "scientific_name": "Mangifera indica (Normal)",
-        "description": "The mango leaf shows no signs of disease or infection. The plant appears to be in excellent health with normal leaf coloration, texture, and structure.",
+        "description": "The mango fruit shows no visible signs of the six diseases covered by the model. Keep monitoring the orchard, as early infections may not yet be visible.",
         "symptoms": [
-            "Vibrant green leaf coloration",
-            "Smooth and glossy leaf surface",
-            "No spots, lesions, or discoloration",
-            "Normal leaf shape and size",
-            "Healthy growth pattern",
+            "Even skin colour for the fruit's ripening stage",
+            "Smooth, firm skin",
+            "No spots, lesions, powdery or sooty coating",
+            "No rot at the stem end",
+            "Normal fruit shape and size",
         ],
         "remedies": [
             "Continue regular monitoring of the plant",
@@ -138,14 +148,15 @@ DISEASE_INFO = {
         ],
     },
     "Powdery Mildew": {
+        "sources": ['National Horticulture Board (India), Mango: Diseases, https://www.nhb.gov.in/pdf/fruits/mango/man002.pdf', 'TNAU Agritech Portal, Mango crop protection, https://agritech.tnau.ac.in/crop_protection/crop_prot_crop%20diseases_fruits_mango.html'],
         "scientific_name": "Oidium mangiferae",
         "description": "A common fungal disease that appears as a white powdery coating on mango leaves, flowers, and young fruits. It thrives in dry weather with cool nights and warm days.",
         "symptoms": [
+            "On fruit: white powdery growth on young fruit, which may drop early",
             "White powdery coating on leaf surfaces",
             "Affected leaves curl and distort",
             "Flower panicles covered in white powder",
             "Premature flower and fruit drop",
-            "Reduced fruit set and yield",
         ],
         "remedies": [
             "Spray wettable sulfur (0.2%) or Karathane",
@@ -156,14 +167,15 @@ DISEASE_INFO = {
         ],
     },
     "Scab": {
+        "sources": ['Northern Territory Government (Australia), Agnote 709: Mango scab, https://daf.nt.gov.au/__data/assets/pdf_file/0003/233616/709.pdf'],
         "scientific_name": "Elsinoë mangiferae",
         "description": "A fungal disease causing rough, corky, raised spots on mango leaves, twigs, and fruits. It significantly reduces the market value of affected fruits even when severity is moderate.",
         "symptoms": [
+            "On fruit: small dark lesions on young fruit that become grey-brown, corky scabs",
             "Dark brown to gray corky scab lesions",
             "Raised, rough-textured spots on leaves",
             "Distortion of young leaves and shoots",
             "Small raised grey-to-brownish lesions on fruit",
-            "Leaves may become deformed or crinkled",
         ],
         "remedies": [
             "Apply Zineb or Maneb fungicides",
@@ -174,14 +186,15 @@ DISEASE_INFO = {
         ],
     },
     "Sooty Mould": {
+        "sources": ['National Horticulture Board (India), Mango: Diseases, https://www.nhb.gov.in/pdf/fruits/mango/man002.pdf', 'TNAU Agritech Portal, Mango crop protection, https://agritech.tnau.ac.in/crop_protection/crop_prot_crop%20diseases_fruits_mango.html'],
         "scientific_name": "Capnodium mangiferae",
         "description": "A secondary fungal disease that grows on honeydew excreted by sap-sucking insects. While not directly infecting plant tissue, it blocks sunlight and reduces photosynthesis significantly.",
         "symptoms": [
+            "On fruit: black, sooty coating on the skin that can be wiped off",
             "Black sooty coating covering leaf surfaces",
             "Coating easily wiped off revealing green leaf",
             "Presence of scale insects or aphids nearby",
             "Reduced photosynthesis and plant vigor",
-            "Black velvety coating on twigs and fruits",
         ],
         "remedies": [
             "Control the sap-sucking insects first (use insecticides or neem oil)",
@@ -192,17 +205,18 @@ DISEASE_INFO = {
         ],
     },
     "Stem End Rot": {
+        "sources": ['National Horticulture Board (India), Mango: Diseases, https://www.nhb.gov.in/pdf/fruits/mango/man002.pdf', 'TNAU Agritech Portal, Mango crop protection, https://agritech.tnau.ac.in/crop_protection/crop_prot_crop%20diseases_fruits_mango.html'],
         "scientific_name": "Lasiodiplodia theobromae",
         "description": "A devastating post-harvest fungal disease that begins at the stem end of harvested mango fruits. It can cause up to 60% post-harvest losses if proper handling and treatment protocols are not followed.",
         "symptoms": [
-            "Dark brown to black rotting starting at stem end",
+            "On fruit: dark brown to black rot that starts around the stalk end",
             "Soft, water-soaked lesion spreading rapidly",
             "White to gray fungal growth on rotted area",
             "Pulp becomes soft and brown",
             "Rapid deterioration after harvest",
         ],
         "remedies": [
-            "Hot water treatment (52°C for 5 min) post-harvest",
+            "Post-harvest dip in Carbendazim 0.1% in hot water at 52 ± 1°C for 15 minutes",
             "Apply Prochloraz (0.05%) fungicide dip",
             "Avoid harvesting immature fruit and prevent mechanical injury",
             "Pre-harvest sprays of carbendazim to reduce incidence",
@@ -346,7 +360,7 @@ class LightClip:
         self.device = device
 
         # 1) Text side once: embeddings for the fixed labels, then free the text model.
-        text_model = CLIPTextModelWithProjection.from_pretrained(model_id, torch_dtype=torch.bfloat16).eval()
+        text_model = CLIPTextModelWithProjection.from_pretrained(model_id, torch_dtype=torch.bfloat16, use_safetensors=True).eval()
         tokens = processor.tokenizer(list(labels), padding=True, return_tensors="pt")
         with torch.no_grad():
             text = text_model(**tokens).text_embeds.float()
@@ -356,7 +370,7 @@ class LightClip:
 
         # 2) Vision side stays loaded, in bfloat16 (or float32, see MANGO_CLIP_DTYPE).
         self.dtype = CLIP_VISION_DTYPE
-        self.vision = CLIPVisionModelWithProjection.from_pretrained(model_id, torch_dtype=self.dtype)
+        self.vision = CLIPVisionModelWithProjection.from_pretrained(model_id, torch_dtype=self.dtype, use_safetensors=True)
         self.vision.to(device).eval()
 
     def probs(self, pil_img):
@@ -385,7 +399,7 @@ def load_mango_detector(device="cpu"):
     else:
         from transformers import CLIPModel
 
-        model = CLIPModel.from_pretrained(MANGO_DETECTOR_MODEL_ID)
+        model = CLIPModel.from_pretrained(MANGO_DETECTOR_MODEL_ID, use_safetensors=True)
         model.to(device).eval()
     _cached_mango_detector = (model, processor)
     return _cached_mango_detector

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Arpon Paul Amit, Saiful Islam Oni, Md Ibtihazzaman, SM Fahim Shahriar, Md. Saef Ullah Miah
 """
 mango_disease_ai.server
 =======================
@@ -81,12 +83,14 @@ class AnalyzeResponse(BaseModel):
     mango_confidence: float
     predicted_class: Optional[str] = None
     confidence: Optional[float] = None
+    low_confidence: Optional[bool] = Field(
+        None, description="True when confidence < 0.70: uncertain result, retake the photo or consult an expert")
     all_scores: list[dict] = Field(default_factory=list)
     disease_info: dict = Field(default_factory=dict)
     gradcam_base64: Optional[str] = Field(None, description="JPEG (base64) of the Grad-CAM heatmap overlay")
     original_base64: Optional[str] = Field(None, description="JPEG (base64) of the photo, 448x448")
-    marked_base64: Optional[str] = Field(None, description="JPEG (base64) with the likely affected area outlined")
-    affected_percent: Optional[float] = Field(None, description="Share of the photo inside the outline (%)")
+    marked_base64: Optional[str] = Field(None, description="JPEG (base64) with the high-attention region (Grad-CAM++ >= 0.55) outlined; an attention heuristic, not a lesion segmentation")
+    affected_percent: Optional[float] = Field(None, description="Share of the photo inside the outline (%); not a severity measure")
 
 
 class DiseaseListResponse(BaseModel):
@@ -202,7 +206,7 @@ def _run_analysis(img_bytes: bytes, include_gradcam: bool = True) -> dict:
         _fail(
             422,
             "not_mango",
-            "This image does not appear to be a mango. Please upload a clear photo of a mango fruit or leaf.",
+            "This image does not appear to be a mango. Please upload a clear photo of a mango fruit.",
             mango_confidence=result["mango_confidence"],
         )
     return result
@@ -298,7 +302,7 @@ def create_app(web_root: str | Path | None = None) -> FastAPI:
         title="Mango Disease AI API",
         description=(
             "AI-powered Amrapali mango disease detection (mango-disease-ai library).\n\n"
-            "Upload a mango fruit or leaf photo and receive:\n"
+            "Upload a mango fruit photo and receive:\n"
             "- Mango check (non-mango photos are rejected)\n"
             "- Disease class (7 classes) with confidence scores\n"
             "- Grad-CAM heatmap and the likely affected area outlined\n"
@@ -351,7 +355,7 @@ def create_app(web_root: str | Path | None = None) -> FastAPI:
 
     @app.post("/api/analyze", response_model=AnalyzeResponse, tags=["Analysis"], summary="Analyze a mango photo")
     def analyze_image(
-        image: UploadFile = File(..., description="Mango fruit or leaf photo (JPEG/PNG/WebP/BMP/TIFF, max 10 MB)"),
+        image: UploadFile = File(..., description="Mango fruit photo (JPEG/PNG/WebP/BMP/TIFF, max 10 MB)"),
         include_gradcam: bool = Form(True, description="Include heatmap + marked area (slower). False = faster."),
     ):
         """
@@ -368,7 +372,7 @@ def create_app(web_root: str | Path | None = None) -> FastAPI:
         responses={200: {"content": {"application/pdf": {}}, "description": "PDF file"}},
     )
     def generate_report(
-        image: UploadFile = File(..., description="Mango fruit or leaf photo (max 10 MB)"),
+        image: UploadFile = File(..., description="Mango fruit photo (max 10 MB)"),
         user_name: str = Form(..., description="Name printed on the report"),
         lang: str = Form("en", description="Report language: 'en' (English) or 'bn' (Bangla)"),
     ):

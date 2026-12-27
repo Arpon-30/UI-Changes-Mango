@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Arpon Paul Amit, Saiful Islam Oni, Md Ibtihazzaman, SM Fahim Shahriar, Md. Saef Ullah Miah
 """
 mango_disease_ai.core
 ---------------------
@@ -61,11 +63,19 @@ def analyze(
         ``None`` when ``is_mango`` is ``False``.
     ``confidence`` : float | None
         Confidence of the top prediction (0.0 – 1.0).
+    ``low_confidence`` : bool | None
+        True when ``confidence`` is below ``LOW_CONFIDENCE_THRESHOLD`` (0.70): the
+        result is uncertain and the user should retake the photo or consult an expert.
     ``all_scores`` : list[dict]
         All 7 class scores sorted descending.
         Each entry: ``{"class": str, "score": float}``.
     ``disease_info`` : dict
         Scientific name, description, symptoms, remedies.
+    ``marked_base64`` : str | None
+        Photo with the high-attention region (Grad-CAM++ >= 0.55) outlined.
+        This is an attention-region heuristic, not a lesion segmentation.
+    ``affected_percent`` : float | None
+        Share of the image inside that outline (%); not a severity measure.
     ``gradcam_base64`` : str | None
         Base64-encoded PNG of the Grad-CAM heatmap overlay.
         ``None`` when ``include_gradcam=False`` or ``is_mango=False``.
@@ -83,12 +93,12 @@ def analyze(
     Examples
     --------
     >>> from mango_disease_ai import analyze
-    >>> result = analyze("leaf.jpg")
+    >>> result = analyze("mango.jpg")
     >>> print(result["predicted_class"], f"{result['confidence']:.1%}")
     Anthracnose 93.1%
 
     >>> # Fast mode — skip Grad-CAM for speed
-    >>> result = analyze("leaf.jpg", include_gradcam=False)
+    >>> result = analyze("mango.jpg", include_gradcam=False)
     """
     from PIL import Image as _PILImage
 
@@ -124,6 +134,7 @@ def analyze(
             "mango_confidence": mango_conf,
             "predicted_class": None,
             "confidence": None,
+            "low_confidence": None,
             "all_scores": [],
             "disease_info": {},
             "gradcam_base64": None,
@@ -137,13 +148,15 @@ def analyze(
     pred_class = classification["predicted_class"]
 
     # Second safety check: both models unsure -> most likely not a mango photo
-    from mango_disease_ai.inference import UNSURE_MANGO_CONFIDENCE, UNSURE_MODEL_CONFIDENCE
+    from mango_disease_ai.inference import (
+        LOW_CONFIDENCE_THRESHOLD, UNSURE_MANGO_CONFIDENCE, UNSURE_MODEL_CONFIDENCE)
     if classification["confidence"] < UNSURE_MODEL_CONFIDENCE and mango_conf < UNSURE_MANGO_CONFIDENCE:
         return {
             "is_mango": False,
             "mango_confidence": mango_conf,
             "predicted_class": None,
             "confidence": None,
+            "low_confidence": None,
             "all_scores": [],
             "disease_info": {},
             "gradcam_base64": None,
@@ -173,6 +186,7 @@ def analyze(
         "mango_confidence": mango_conf,
         "predicted_class": pred_class,
         "confidence": classification["confidence"],
+        "low_confidence": classification["confidence"] < LOW_CONFIDENCE_THRESHOLD,
         "all_scores": classification["all_scores"],
         "disease_info": disease_info,
         "gradcam_base64": gradcam_b64,
