@@ -78,11 +78,11 @@ dev = [
 mango-api = "mango_disease_ai.server:main"
 
 [project.urls]
-"Homepage" = "https://github.com/Arpon-30/UI-Changes-Mango"
-"Source" = "https://github.com/Arpon-30/UI-Changes-Mango"
-"Documentation" = "https://github.com/Arpon-30/UI-Changes-Mango#readme"
-"Changelog" = "https://github.com/Arpon-30/UI-Changes-Mango/blob/main/CHANGELOG.md"
-"Bug Tracker" = "https://github.com/Arpon-30/UI-Changes-Mango/issues"
+"Homepage" = "https://github.com/Arpon-30/mango-disease-ai"
+"Source" = "https://github.com/Arpon-30/mango-disease-ai"
+"Documentation" = "https://github.com/Arpon-30/mango-disease-ai#readme"
+"Changelog" = "https://github.com/Arpon-30/mango-disease-ai/blob/main/CHANGELOG.md"
+"Bug Tracker" = "https://github.com/Arpon-30/mango-disease-ai/issues"
 "Web App" = "https://amropalinet.streamlit.app/"
 "Author" = "https://github.com/Arpon-30"
 

@@ -5,7 +5,7 @@ documentation fixes and code contributions are all welcome.
 
 ## Reporting a problem or asking a question
 
-Open an issue at https://github.com/Arpon-30/UI-Changes-Mango/issues and include:
+Open an issue at https://github.com/Arpon-30/mango-disease-ai/issues and include:
 
 - what you did (code, command or the steps in the web application),
 - what you expected and what happened instead (full error message),

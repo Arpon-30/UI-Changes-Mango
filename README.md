@@ -15,7 +15,7 @@ short_description: AI mango disease doctor for Bangladeshi farmers (Bangla + Eng
 [![PyPI version](https://img.shields.io/pypi/v/mango-disease-ai.svg)](https://pypi.org/project/mango-disease-ai/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Tests](https://github.com/Arpon-30/UI-Changes-Mango/actions/workflows/tests.yml/badge.svg)](https://github.com/Arpon-30/UI-Changes-Mango/actions/workflows/tests.yml)
+[![Tests](https://github.com/Arpon-30/mango-disease-ai/actions/workflows/tests.yml/badge.svg)](https://github.com/Arpon-30/mango-disease-ai/actions/workflows/tests.yml)
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://amropalinet.streamlit.app/)
 
 **mango-disease-ai** is an open-source Python toolkit for classifying diseases of the
@@ -37,8 +37,8 @@ REST API and the AmropaliNet web application.
 |---|---|
 | Python package (PyPI) | https://pypi.org/project/mango-disease-ai/ |
 | Web application (Streamlit) | https://amropalinet.streamlit.app/ |
-| Source code (this repository) | https://github.com/Arpon-30/UI-Changes-Mango |
-| Issue tracker | https://github.com/Arpon-30/UI-Changes-Mango/issues |
+| Source code (this repository) | https://github.com/Arpon-30/mango-disease-ai |
+| Issue tracker | https://github.com/Arpon-30/mango-disease-ai/issues |
 
 ---
 
@@ -151,8 +151,8 @@ pip install "mango-disease-ai[api]"
 ### From source
 
 ```bash
-git clone https://github.com/Arpon-30/UI-Changes-Mango.git
-cd UI-Changes-Mango
+git clone https://github.com/Arpon-30/mango-disease-ai.git
+cd mango-disease-ai
 pip install -e ".[api,dev]"
 ```
 
@@ -295,8 +295,8 @@ The training notebook is [`notebooks/AA-ENet_training.ipynb`](notebooks/AA-ENet_
 
 | Version | Where | Notes |
 |---|---|---|
-| **0.2.1** | [PyPI](https://pypi.org/project/mango-disease-ai/0.2.1/), git tag [`v0.2.1`](https://github.com/Arpon-30/UI-Changes-Mango/releases/tag/v0.2.1) | Current release. Version described in the SoftwareX article. Runs the AmropaliNet web application |
-| 0.2.0 | [PyPI](https://pypi.org/project/mango-disease-ai/0.2.0/), git tag [`v0.2.0`](https://github.com/Arpon-30/UI-Changes-Mango/releases/tag/v0.2.0) | First release built from this repository |
+| **0.2.1** | [PyPI](https://pypi.org/project/mango-disease-ai/0.2.1/), git tag [`v0.2.1`](https://github.com/Arpon-30/mango-disease-ai/releases/tag/v0.2.1) | Current release. Version described in the SoftwareX article. Runs the AmropaliNet web application |
+| 0.2.0 | [PyPI](https://pypi.org/project/mango-disease-ai/0.2.0/), git tag [`v0.2.0`](https://github.com/Arpon-30/mango-disease-ai/releases/tag/v0.2.0) | First release built from this repository |
 | 0.1.0 - 0.1.3 | [PyPI](https://pypi.org/project/mango-disease-ai/#history) | Earlier releases (English PDF only, no affected-area marking) |
 
 See [`CHANGELOG.md`](CHANGELOG.md) for details. To install the exact version described in
@@ -352,7 +352,7 @@ If you use this software, please cite it. Citation metadata is in
   title   = {mango-disease-ai: A Python Toolkit for Mango Disease Diagnosis},
   version = {0.2.1},
   year    = {2026},
-  url     = {https://github.com/Arpon-30/UI-Changes-Mango}
+  url     = {https://github.com/Arpon-30/mango-disease-ai}
 }
 ```
 
@@ -361,7 +361,7 @@ If you use this software, please cite it. Citation metadata is in
 Bug reports, questions and pull requests are welcome; see
 [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-- Issues: https://github.com/Arpon-30/UI-Changes-Mango/issues
+- Issues: https://github.com/Arpon-30/mango-disease-ai/issues
 - Support email: 23-50158-1@student.aiub.edu
 
 ## 13. Authors

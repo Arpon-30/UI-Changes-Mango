@@ -33,7 +33,7 @@ host the live `/docs` API page.
 2. Go to https://share.streamlit.io and sign in with GitHub.
 3. Click **Create app** → **Deploy a public app from GitHub**.
 4. Fill in:
-   - **Repository:** `Arpon-30/UI-Changes-Mango`
+   - **Repository:** `Arpon-30/mango-disease-ai`
    - **Branch:** `main`
    - **Main file path:** `streamlit_app.py`
    - **App URL:** for example `amropali-mango-doctor` → `https://amropali-mango-doctor.streamlit.app`

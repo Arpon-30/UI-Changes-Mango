@@ -45,7 +45,7 @@ No changes to the model, the analysis results or the API.
 
 ## [0.2.0] - 2026-11-04
 
-First release built from https://github.com/Arpon-30/UI-Changes-Mango.
+First release built from https://github.com/Arpon-30/mango-disease-ai (then named UI-Changes-Mango).
 
 ### Added
 - Bangla PDF reports: `generate_pdf(result, lang="bn")` and the `lang=en|bn` form field
