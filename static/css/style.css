@@ -541,6 +541,7 @@ button { cursor: pointer; }
 .footer__model { font-size: .82rem !important; opacity: .7 !important; }
 .footer__bottom { border-top: 1px solid rgba(255, 255, 255, .14); margin-top: 22px; padding-top: 18px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .footer__bottom p { margin: 0; font-size: .85rem; }
+.footer__bottom .footer__copy { flex-basis: 100%; opacity: .8; font-size: .8rem; }
 
 /* ---------- FAB & Toast ---------- */
 .fab {

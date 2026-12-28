@@ -148,6 +148,7 @@ window.MANGO_I18N = {
         "foot.team": "Team",
         "foot.disc": "For guidance only. Always consult a qualified agronomist for crop management decisions.",
         "foot.made": "Made with care for mango farmers 🌱",
+        "foot.copy": "© 2026 Arpon Paul Amit, Saiful Islam Oni, Md Ibtihazzaman, SM Fahim Shahriar, Md. Saef Ullah Miah. Open source under the MIT License.",
 
         "skip": "Skip to scanner",
         "how.s1": "Take a photo",
@@ -346,6 +347,7 @@ window.MANGO_I18N = {
         "foot.team": "টিম",
         "foot.disc": "শুধু পরামর্শের জন্য। ফসল ব্যবস্থাপনার সিদ্ধান্তের আগে সবসময় একজন অভিজ্ঞ কৃষিবিদের পরামর্শ নিন।",
         "foot.made": "আমচাষিদের জন্য যত্ন নিয়ে তৈরি 🌱",
+        "foot.copy": "© ২০২৬ Arpon Paul Amit, Saiful Islam Oni, Md Ibtihazzaman, SM Fahim Shahriar, Md. Saef Ullah Miah। MIT লাইসেন্সের অধীনে ওপেন সোর্স।",
 
         "skip": "স্ক্যানারে যান",
         "how.s1": "ছবি তুলুন",

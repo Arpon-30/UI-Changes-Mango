@@ -73,7 +73,7 @@ TEXT = {
         "scores": "How sure the AI is for each class",
         "disclaimer": "For guidance only. This report is produced by an AI model and can be wrong. "
                       "Always consult a qualified agronomist for crop management decisions.",
-        "team": "AIUB Student Group (Arpon, Oni, Md. Ibtihazzaman) - Supervised by Dr. Md. Saef Ullah Miah"
+        "team": "AIUB Student Group (Arpon, Oni, Md. Ibtihazzaman, SM Fahim Shahriar) - Supervised by Dr. Md. Saef Ullah Miah"
                 " - arponamit.55@gmail.com",
         "farmer": "Farmer",
     },
@@ -102,7 +102,7 @@ TEXT = {
         "scores": "প্রতিটি শ্রেণিতে এআই কতটা নিশ্চিত",
         "disclaimer": "শুধু পরামর্শের জন্য। এই রিপোর্ট একটি এআই মডেল তৈরি করেছে এবং ভুল হতে পারে। "
                       "ফসল ব্যবস্থাপনার সিদ্ধান্তের আগে সবসময় একজন অভিজ্ঞ কৃষিবিদের পরামর্শ নিন।",
-        "team": "AIUB শিক্ষার্থী দল (Arpon, Oni, Md. Ibtihazzaman) - তত্ত্বাবধানে: Dr. Md. Saef Ullah Miah"
+        "team": "AIUB শিক্ষার্থী দল (Arpon, Oni, Md. Ibtihazzaman, SM Fahim Shahriar) - তত্ত্বাবধানে: Dr. Md. Saef Ullah Miah"
                 " - arponamit.55@gmail.com",
         "farmer": "কৃষক",
     },
