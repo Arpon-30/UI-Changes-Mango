@@ -311,7 +311,7 @@ def create_app(web_root: str | Path | None = None) -> FastAPI:
             "- Symptoms and treatment\n"
             "- PDF report in English or Bangla\n\n"
             "**Model**: AA-ENet (EfficientNet-B0 + CBAM + Transformer)  \n"
-            "**Team**: AIUB Student Group (Arpon, Oni, Md. Ibtihazzaman), "
+            "**Team**: AIUB Student Group (Arpon, Oni, Md. Ibtihazzaman, SM Fahim Shahriar), "
             "supervised by Dr. Md. Saef Ullah Miah"
         ),
         version=_version(),
