@@ -347,6 +347,29 @@ CLIP_VISION_DTYPE = torch.float32 if os.environ.get("MANGO_CLIP_DTYPE", "bfloat1
 CLIP_LOGIT_SCALE = 100.0  # exp(logit_scale) of the trained openai/clip-vit-base-patch32
 
 
+# CLIP files needed by the processor and the model (no TensorFlow or Flax weights).
+_CLIP_FILES = ["*.json", "*.txt"]
+
+
+def clip_model_dir(model_id=None):
+    """Local folder with the CLIP config, tokenizer and weights, downloaded once into the Hugging Face cache.
+
+    Only one copy of the weights is fetched (about 600 MB): model.safetensors if the repository has it,
+    otherwise pytorch_model.bin, which is what openai/clip-vit-base-patch32 provides. Loading from a local
+    folder keeps transformers from calling its on-line safetensors conversion service, which is outside
+    this package and stopped the first load when that service was not available.
+    """
+    from huggingface_hub import snapshot_download
+
+    model_id = model_id or MANGO_DETECTOR_MODEL_ID
+    if os.path.isdir(model_id):
+        return model_id
+    folder = snapshot_download(model_id, allow_patterns=_CLIP_FILES + ["model.safetensors"])
+    if not os.path.isfile(os.path.join(folder, "model.safetensors")):
+        folder = snapshot_download(model_id, allow_patterns=_CLIP_FILES + ["pytorch_model.bin"])
+    return folder
+
+
 class LightClip:
     """Zero-shot CLIP with precomputed label embeddings and a small vision encoder."""
 
@@ -355,12 +378,12 @@ class LightClip:
 
         from transformers import CLIPTextModelWithProjection, CLIPVisionModelWithProjection
 
-        model_id = model_id or MANGO_DETECTOR_MODEL_ID
+        model_id = clip_model_dir(model_id)
         self.processor = processor
         self.device = device
 
         # 1) Text side once: embeddings for the fixed labels, then free the text model.
-        text_model = CLIPTextModelWithProjection.from_pretrained(model_id, torch_dtype=torch.bfloat16, use_safetensors=True).eval()
+        text_model = CLIPTextModelWithProjection.from_pretrained(model_id, torch_dtype=torch.bfloat16).eval()
         tokens = processor.tokenizer(list(labels), padding=True, return_tensors="pt")
         with torch.no_grad():
             text = text_model(**tokens).text_embeds.float()
@@ -370,7 +393,7 @@ class LightClip:
 
         # 2) Vision side stays loaded, in bfloat16 (or float32, see MANGO_CLIP_DTYPE).
         self.dtype = CLIP_VISION_DTYPE
-        self.vision = CLIPVisionModelWithProjection.from_pretrained(model_id, torch_dtype=self.dtype, use_safetensors=True)
+        self.vision = CLIPVisionModelWithProjection.from_pretrained(model_id, torch_dtype=self.dtype)
         self.vision.to(device).eval()
 
     def probs(self, pil_img):
@@ -389,17 +412,18 @@ def load_mango_detector(device="cpu"):
 
     from transformers import CLIPProcessor
 
-    processor = CLIPProcessor.from_pretrained(MANGO_DETECTOR_MODEL_ID)
+    folder = clip_model_dir()
+    processor = CLIPProcessor.from_pretrained(folder)
     if LOW_MEMORY:
         try:
             from mango_disease_ai.inference import MANGO_LABELS
         except ImportError:  # running from the project root copy
             from inference import MANGO_LABELS
-        model = LightClip(processor, MANGO_LABELS, device=device)
+        model = LightClip(processor, MANGO_LABELS, model_id=folder, device=device)
     else:
         from transformers import CLIPModel
 
-        model = CLIPModel.from_pretrained(MANGO_DETECTOR_MODEL_ID, use_safetensors=True)
+        model = CLIPModel.from_pretrained(folder)
         model.to(device).eval()
     _cached_mango_detector = (model, processor)
     return _cached_mango_detector

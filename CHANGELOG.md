@@ -15,7 +15,9 @@ Version described in the revised SoftwareX article.
   antibiotic and the post-harvest hot-water recommendations follow the cited guidance.
 - The Grad-CAM++ outline and `affected_percent` are described as an attention region, not a
   lesion measurement, in the API schema, web app and PDF report.
-- CLIP is downloaded in safetensors format only (about 600 MB instead of about 1.1 GB).
+- CLIP is downloaded once into the Hugging Face cache with a single copy of its weights (about
+  600 MB instead of about 1.1 GB) and loaded from that local folder, so the first load no longer
+  depends on the on-line safetensors conversion service of `transformers`.
 - Faster scans on small cloud hosts such as Streamlit Community Cloud: the Streamlit app
   runs PyTorch with one thread, and the low-memory CLIP vision encoder can run in float32
   (`MANGO_CLIP_DTYPE=float32`, used by `streamlit_app.py`). Results are unchanged.

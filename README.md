@@ -157,7 +157,7 @@ pip install -e ".[api,dev]"
 ```
 
 The trained AA-ENet weights (`mango_disease_ai/AA-ENet_proposed.pt`, 18 MB) are included
-in the package and in this repository. The CLIP mango checker (`openai/clip-vit-base-patch32`, safetensors only, about 600 MB) is
+in the package and in this repository. The CLIP mango checker (`openai/clip-vit-base-patch32`, about 600 MB) is
 downloaded from Hugging Face on the first analysis and cached afterwards; later runs work offline.
 
 ## 5. Usage

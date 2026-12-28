@@ -74,6 +74,7 @@ def test_light_clip_dtype(monkeypatch, sample_image, dtype):
     monkeypatch.setattr(transformers.CLIPTextModelWithProjection, "from_pretrained", staticmethod(fake_text))
     monkeypatch.setattr(transformers.CLIPVisionModelWithProjection, "from_pretrained", staticmethod(fake_vision))
     monkeypatch.setattr(M, "CLIP_VISION_DTYPE", dtype)
+    monkeypatch.setattr(M, "clip_model_dir", lambda model_id=None: "stub")  # no download
 
     from mango_disease_ai.inference import MANGO_LABELS
 
