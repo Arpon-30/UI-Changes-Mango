@@ -117,7 +117,9 @@ def _load_mango_checker() -> None:
         load_mango_detector()
         _status.update(mango_check="ok", mango_check_error=None)
     except Exception as exc:  # network / Hugging Face problems
-        _status.update(mango_check="error", mango_check_error=f"{CLIP_HELP} Details: {exc}")
+        cause = exc.__cause__ or exc.__context__
+        details = f"{exc} (cause: {type(cause).__name__}: {cause})" if cause else str(exc)
+        _status.update(mango_check="error", mango_check_error=f"{CLIP_HELP} Details: {details}")
         raise
 
 
