@@ -27,16 +27,16 @@ window.MANGO_DISEASES = [
         },
         symptoms: {
             en: [
+                "On fruit: black spots on young fruit; dark, sunken lesions that spread as the fruit ripens",
                 "Dark brown to black irregular spots on leaves",
                 "Water-soaked lesions that enlarge rapidly",
-                "Premature leaf drop and defoliation",
                 "Blossom blight and twig dieback",
                 "Fruit rot that remains latent until ripening"
             ],
             bn: [
+                "ফলে: কচি ফলে কালো দাগ; ফল পাকার সাথে সাথে গাঢ়, বসে যাওয়া দাগ ছড়িয়ে পড়ে",
                 "পাতায় গাঢ় বাদামি থেকে কালো অনিয়মিত দাগ",
                 "পানি-ভেজা দাগ যা দ্রুত বড় হয়",
-                "সময়ের আগে পাতা ঝরে পড়া",
                 "মুকুল পুড়ে যাওয়া ও ডাল শুকিয়ে যাওয়া",
                 "ফল পাকার সময় পচন দেখা দেয়"
             ]
@@ -88,18 +88,18 @@ window.MANGO_DISEASES = [
         },
         symptoms: {
             en: [
+                "On fruit: water-soaked spots that turn dark brown to black, crack open and ooze gum",
                 "Water-soaked angular lesions on leaves",
                 "Yellow halo surrounding dark lesions",
                 "Cracking and gummosis on twigs and branches",
-                "Lesions may ooze a yellow bacterial exudate",
-                "Severe cases lead to defoliation and fruit drop"
+                "Lesions may ooze a yellow bacterial exudate"
             ],
             bn: [
+                "ফলে: পানি-ভেজা দাগ, যা গাঢ় বাদামি থেকে কালো হয়, ফেটে যায় ও আঠা বের হয়",
                 "পাতায় পানি-ভেজা কোণাকার দাগ",
                 "কালো দাগের চারপাশে হলুদ বলয়",
                 "ডালে ফাটল ও আঠা বের হওয়া",
-                "দাগ থেকে হলুদ রস বের হতে পারে",
-                "বেশি হলে পাতা ও ফল ঝরে পড়ে"
+                "দাগ থেকে হলুদ রস বের হতে পারে"
             ]
         },
         remedies: {
@@ -149,18 +149,18 @@ window.MANGO_DISEASES = [
         },
         symptoms: {
             en: [
-                "Vibrant green leaf coloration",
-                "Smooth and glossy leaf surface",
-                "No spots, lesions, or discoloration",
-                "Normal leaf shape and size",
-                "Healthy growth pattern"
+                "Even skin colour for the fruit's ripening stage",
+                "Smooth, firm skin",
+                "No spots, lesions, powdery or sooty coating",
+                "No rot at the stem end",
+                "Normal fruit shape and size"
             ],
             bn: [
-                "উজ্জ্বল সবুজ পাতা",
-                "মসৃণ ও চকচকে পাতা",
-                "কোনো দাগ বা বিবর্ণতা নেই",
-                "স্বাভাবিক আকার ও আকৃতি",
-                "সুস্থ বৃদ্ধি"
+                "ফল পাকার পর্যায় অনুযায়ী ত্বকের সমান রং",
+                "মসৃণ ও শক্ত ত্বক",
+                "কোনো দাগ, ক্ষত, পাউডারের মতো বা ঝুলের মতো আস্তর নেই",
+                "বোঁটার দিকে কোনো পচন নেই",
+                "স্বাভাবিক আকার ও আকৃতি"
             ]
         },
         remedies: {
@@ -210,18 +210,18 @@ window.MANGO_DISEASES = [
         },
         symptoms: {
             en: [
+                "On fruit: white powdery growth on young fruit, which may drop early",
                 "White powdery coating on leaf surfaces",
                 "Affected leaves curl and distort",
                 "Flower panicles covered in white powder",
-                "Premature flower and fruit drop",
-                "Reduced fruit set and yield"
+                "Premature flower and fruit drop"
             ],
             bn: [
+                "ফলে: কচি ফলে সাদা পাউডারের মতো আস্তর; ফল আগেভাগে ঝরে পড়তে পারে",
                 "পাতার ওপর সাদা পাউডারের আবরণ",
                 "আক্রান্ত পাতা কুঁকড়ে যায়",
                 "মুকুল সাদা পাউডারে ঢেকে যায়",
-                "মুকুল ও গুটি আগেভাগে ঝরে পড়ে",
-                "ফল ধরা ও ফলন কমে যায়"
+                "মুকুল ও গুটি আগেভাগে ঝরে পড়ে"
             ]
         },
         remedies: {
@@ -271,24 +271,24 @@ window.MANGO_DISEASES = [
         },
         symptoms: {
             en: [
+                "On fruit: small dark lesions on young fruit that become grey-brown, corky scabs",
                 "Dark brown to gray corky scab lesions",
                 "Raised, rough-textured spots on leaves",
                 "Distortion of young leaves and shoots",
-                "Small raised grey-to-brownish lesions on fruit",
-                "Leaves may become deformed or crinkled"
+                "Small raised grey-to-brownish lesions on fruit"
             ],
             bn: [
+                "ফলে: কচি ফলে ছোট কালচে দাগ, যা পরে ধূসর-বাদামি খসখসে (কর্কের মতো) দাগ হয়",
                 "গাঢ় বাদামি থেকে ধূসর কর্কের মতো দাগ",
                 "পাতায় উঁচু, খসখসে দাগ",
                 "কচি পাতা ও ডগা বেঁকে যায়",
-                "ফলে ছোট উঁচু ধূসর-বাদামি দাগ",
-                "পাতা কুঁচকে বা বিকৃত হতে পারে"
+                "ফলে ছোট উঁচু ধূসর-বাদামি দাগ"
             ]
         },
         remedies: {
             en: [
                 "Apply Zineb or Maneb fungicides",
-                "Spray copper oxychloride at 15-day intervals",
+                "Spray Copper oxychloride at 15-day intervals",
                 "Remove and destroy dead leaves and twigs",
                 "Apply copper-based fungicides from flower bud emergence",
                 "Continue treatment until the fruit reaches half size"
@@ -332,18 +332,18 @@ window.MANGO_DISEASES = [
         },
         symptoms: {
             en: [
+                "On fruit: black, sooty coating on the skin that can be wiped off",
                 "Black sooty coating covering leaf surfaces",
                 "Coating easily wiped off revealing green leaf",
                 "Presence of scale insects or aphids nearby",
-                "Reduced photosynthesis and plant vigor",
-                "Black velvety coating on twigs and fruits"
+                "Reduced photosynthesis and plant vigor"
             ],
             bn: [
+                "ফলে: ত্বকে কালো ঝুলের মতো আস্তর, যা মুছে ফেলা যায়",
                 "পাতার ওপর কালো ঝুলের আবরণ",
                 "মুছলে নিচে সবুজ পাতা দেখা যায়",
                 "আশেপাশে স্কেল পোকা বা জাবপোকা",
-                "গাছের খাদ্য তৈরি ও শক্তি কমে যায়",
-                "ডাল ও ফলে কালো মখমলের মতো আস্তর"
+                "গাছের খাদ্য তৈরি ও শক্তি কমে যায়"
             ]
         },
         remedies: {
@@ -393,14 +393,14 @@ window.MANGO_DISEASES = [
         },
         symptoms: {
             en: [
-                "Dark brown to black rotting starting at stem end",
+                "On fruit: dark brown to black rot that starts around the stalk end",
                 "Soft, water-soaked lesion spreading rapidly",
                 "White to gray fungal growth on rotted area",
                 "Pulp becomes soft and brown",
                 "Rapid deterioration after harvest"
             ],
             bn: [
-                "বোঁটার দিক থেকে গাঢ় বাদামি থেকে কালো পচন",
+                "ফলে: বোঁটার দিক থেকে শুরু হওয়া গাঢ় বাদামি থেকে কালো পচন",
                 "নরম, পানি-ভেজা দাগ দ্রুত ছড়ায়",
                 "পচা অংশে সাদা-ধূসর ছত্রাক",
                 "শাঁস নরম ও বাদামি হয়ে যায়",

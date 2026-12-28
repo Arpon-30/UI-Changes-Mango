@@ -68,6 +68,7 @@ dev = [
     "build>=1.2.0",        # PyPI build tool
     "twine>=5.0.0",        # PyPI upload tool
     "psutil>=5.9.0",       # peak memory in scripts/benchmark_cpu.py on Windows
+    "pypdf>=4.0.0",        # reads report text in tests/test_report.py
 ]
 
 [project.scripts]
