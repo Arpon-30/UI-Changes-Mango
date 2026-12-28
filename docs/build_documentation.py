@@ -305,7 +305,7 @@ STACK = [
         ("PyPI", "Publishes the library mango-disease-ai for developers", "ডেভেলপারদের জন্য mango-disease-ai লাইব্রেরি প্রকাশ", "pyproject.toml, README_PACKAGE.md"),
         ("setuptools, build, twine", "Build and upload the library", "লাইব্রেরি তৈরি ও আপলোড", "pyproject.toml, .github/workflows/publish.yml"),
         ("Docker (python:3.10-slim)", "Container for hosting, e.g. Hugging Face Spaces", "হোস্টিংয়ের জন্য কন্টেইনার, যেমন Hugging Face Spaces", "Dockerfile"),
-        ("Git + GitHub", "Version control and sharing", "ভার্সন নিয়ন্ত্রণ ও শেয়ার", "github.com/Arpon-30/UI-Changes-Mango"),
+        ("Git + GitHub", "Version control and sharing", "ভার্সন নিয়ন্ত্রণ ও শেয়ার", "github.com/Arpon-30/mango-disease-ai"),
     ]),
     ("Development and testing / ডেভেলপমেন্ট ও টেস্টিং", [
         ("VS Code + Anaconda", "Editor and Python environment (tf_new, Python 3.10)", "এডিটর ও পাইথন পরিবেশ (tf_new, Python 3.10)", "run.py, .vscode"),

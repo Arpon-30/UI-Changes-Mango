@@ -11,7 +11,7 @@ type: software
 version: 0.2.2
 date-released: "2026-11-04"
 license: MIT
-repository-code: "https://github.com/Arpon-30/UI-Changes-Mango"
+repository-code: "https://github.com/Arpon-30/mango-disease-ai"
 url: "https://pypi.org/project/mango-disease-ai/"
 keywords:
   - mango disease classification
