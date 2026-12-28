@@ -28,3 +28,15 @@ Grad-CAM++ adds about 0.13 s to the classification.
 
 `examples/quick_start.py` on the same machine reproduces Listing 1 of the article:
 Bacterial Canker, confidence 95.40 %.
+
+## Reproduce
+
+```bash
+pip install -e ".[dev]"
+python scripts/benchmark_cpu.py examples/sample_mango.jpg --runs 20
+python examples/quick_start.py
+```
+
+or open `notebooks/Laptop_CPU_Benchmark.ipynb` in VS Code or Jupyter (Python 3.10–3.12) and
+run all cells: it installs only the missing packages, runs both commands on the CPU and saves
+the results in `benchmark_results/`.
