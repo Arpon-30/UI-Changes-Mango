@@ -377,7 +377,8 @@ def generate_report(
 
     note = t["heat_note"]
     if not healthy and affected_percent is not None:
-        note += t["affected_note"].format(pct=pdf.num(f"{affected_percent:.0f}"))
+        # round half up, as the web app does (Math.round): 8.5 -> 9, not 8 as with f"{x:.0f}"
+        note += t["affected_note"].format(pct=pdf.num(str(int(affected_percent + 0.5))))
     pdf.set_text_color(*MUTED)
     pdf.font("", 7.8)
     y = pdf.para(pdf.clean(note), MARGIN, y, CONTENT_W, 4) + 3

@@ -22,3 +22,13 @@ def test_pdf_bangla(fake_result):
     pytest.importorskip("uharfbuzz")
     pdf = generate_pdf(fake_result, user_name="Test User", lang="bn")
     assert pdf[:5] == b"%PDF-"
+
+
+def test_pdf_rounds_attention_share_like_the_web_app(fake_result):
+    """8.5 % is reported as about 9 % in the PDF, as in the web app (half up, not half to even)."""
+    pypdf = pytest.importorskip("pypdf")
+    import io
+
+    fake_result["affected_percent"] = 8.5
+    text = pypdf.PdfReader(io.BytesIO(generate_pdf(fake_result, user_name="Test User"))).pages[0].extract_text()
+    assert "about 9%" in " ".join(text.split())
