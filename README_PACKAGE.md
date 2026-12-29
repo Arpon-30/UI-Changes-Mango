@@ -24,7 +24,7 @@ pip install mango-disease-ai            # Python library
 pip install "mango-disease-ai[api]"     # + REST API server (FastAPI)
 ```
 
-The first analysis downloads the CLIP mango checker (`openai/clip-vit-base-patch32`, safetensors only, about 600 MB) from Hugging Face once; later runs use the cache and work offline. To prepare an offline machine, run one analysis while online (or copy the Hugging Face cache folder).
+The first analysis downloads the CLIP mango checker (`openai/clip-vit-base-patch32`, one copy of its weights, about 600 MB) from Hugging Face once; later runs use the cache and work offline. To prepare an offline machine, run one analysis while online (or copy the Hugging Face cache folder).
 
 ## Python quick start
 
